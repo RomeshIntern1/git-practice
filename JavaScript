@@ -1,0 +1,27 @@
+type Transaction = {
+  status: string;
+  amount: number;
+};
+
+const DISCOUNT_THRESHOLD = 5000;
+const DISCOUNT_RATE = 0.1;
+
+function calculatePaidTotal(
+  transactions: Transaction[]
+): number {
+  let total = 0;
+
+  for (const transaction of transactions) {
+    if (transaction.status !== 'paid') continue;
+
+    if (transaction.amount > DISCOUNT_THRESHOLD) {
+      total += transaction.amount * (1 - DISCOUNT_RATE);
+    } else {
+      total += transaction.amount;
+    }
+  }
+
+  return total;
+}
+
+
